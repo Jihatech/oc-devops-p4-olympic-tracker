@@ -1,0 +1,22 @@
+# Valeurs par défaut du chart olympic-tracker.
+# Surchargées par values-dev.yaml / values-staging.yaml selon l'environnement.
+
+imagePullSecrets: []
+
+app:
+  image:
+    repository: ghcr.io/jihatech/oc-devops-p4-olympic-tracker
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 80
+  service:
+    type: LoadBalancer
+    port: 80
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

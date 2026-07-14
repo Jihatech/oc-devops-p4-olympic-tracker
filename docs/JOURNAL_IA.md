@@ -29,3 +29,11 @@ effectuée et les correctifs appliqués, conformément aux exigences du parcours
 - Version **synchronisée** : `package.json` → `"version": "1.0.0"`.
 - Image poussée sur GHCR puis **re-testée localement** : `docker pull ghcr.io/jihatech/oc-devops-p4-olympic-tracker:1.0.0`
   → `docker run` → **HTTP 200**, `<title>Olympic Games App</title>`. Image publique = 74 MB.
+
+## Exercice 3 — Kubernetes & Helm
+
+| Date | Tâche confiée à l'IA | Revue / Vérification | Correctif / Décision |
+|---|---|---|---|
+| 2026-07-14 | Compléter le TODO `k8s/deployment-app.yaml` (image GHCR + imagePullSecrets). | Déployé sur **Minikube** : pod `Running`, front `HTTP 200`. | imagePullSecrets conservé mais **optionnel** (image GHCR publique). |
+| 2026-07-14 | Chart `olympic-tracker-chart`, valeurs extraites (image/tag/replicas/port/resources). | `helm lint` OK, `--dry-run` conforme, `helm install` réel OK. | — |
+| 2026-07-14 | Multi-env `dev`/`staging`. | dev = 1 replica, staging = **2 replicas** ; staging en **version sémantique 1.0.0**, dev en `latest`. | Différences documentées dans `docs/DEPLOIEMENT_K8S.md`. |
