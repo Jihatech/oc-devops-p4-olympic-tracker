@@ -1,0 +1,13 @@
+node_modules
+dist
+.angular
+coverage
+reports
+test-results
+.git
+.gitignore
+.vscode
+*.log
+Dockerfile
+.dockerignore
+README.md

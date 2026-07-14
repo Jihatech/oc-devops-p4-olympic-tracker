@@ -1,0 +1,2 @@
+# Force LF pour les scripts shell (exécutés en CI Linux)
+*.sh text eol=lf

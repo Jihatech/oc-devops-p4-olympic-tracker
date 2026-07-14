@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    image: olympic-tracker
+    container_name: olympic-tracker
+    ports:
+      # App accessible sur http://localhost (port 80)
+      - "80:80"
+    restart: unless-stopped
