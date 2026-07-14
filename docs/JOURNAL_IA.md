@@ -21,3 +21,11 @@ effectuée et les correctifs appliqués, conformément aux exigences du parcours
 - Node 20 utilisé dans le stage de build (aligné sur la version testée par OC), même si la machine de
   dev tourne en Node 25.
 - `test-results/`, `reports/`, `coverage/` ajoutés au `.gitignore` (artefacts non versionnés).
+
+### Résultat CI (2026-07-14, après push sur `main`)
+
+- Pipeline **vert de bout en bout** : `test` ✅ (Karma/Chrome sur `ubuntu-latest`) → `build` ✅ → `release` ✅.
+- **Release GitHub `1.0.0`** créée automatiquement + tag `1.0.0` + `CHANGELOG.md` généré.
+- Version **synchronisée** : `package.json` → `"version": "1.0.0"`.
+- Image poussée sur GHCR puis **re-testée localement** : `docker pull ghcr.io/jihatech/oc-devops-p4-olympic-tracker:1.0.0`
+  → `docker run` → **HTTP 200**, `<title>Olympic Games App</title>`. Image publique = 74 MB.
