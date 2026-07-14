@@ -1,5 +1,48 @@
 # Olympic Participation Tracker
 
+> ## 🏭 Industrialisation DevOps — Projet 4 OpenClassrooms
+>
+> **GitHub autorisé par le mentor** en remplacement de GitLab (GitHub Actions + GHCR + semantic-release).
+> Dépôt : `Jihatech/oc-devops-p4-olympic-tracker`.
+
+### Stack & prérequis
+Angular 20 · Node 20+ · npm · Nginx · Docker.
+
+### Lancement local
+```bash
+npm ci
+npm start                   # dev server sur http://localhost:4200
+# ou via Docker :
+docker compose up -d        # app sur http://localhost (Nginx)
+```
+
+### Conteneurisation (Exercice 1)
+- `Dockerfile` **multi-stage** : build Angular (`node:20`) → image finale **Nginx** servant
+  `dist/olympic-games-starter/browser`. `.dockerignore` fourni.
+- `docker-compose.yml` : app sur **http://localhost**.
+
+### Tests (Exercice 2)
+```bash
+./run-tests.sh   # auto-détection, tests Karma headless, rapport JUnit XML dans test-results/
+```
+
+### CI/CD — GitHub Actions (Exercice 2)
+- Workflow **réutilisable** `.github/workflows/ci-reusable.yml` (`workflow_call`) appelé par `ci.yml`
+  (sur `push` et `pull_request`), identique au repo back et auto-adapté par détection Java/Angular.
+- **test** : `run-tests.sh` → rapport JUnit intégré + artefact + cache npm.
+- **build** : image poussée sur **GHCR** `ghcr.io/jihatech/oc-devops-p4-olympic-tracker`, tag `branche-sha`.
+- **release** : **semantic-release** (auto sur push `main`) → release GitHub + `CHANGELOG.md`,
+  image taguée en **version sémantique**, version synchronisée dans `package.json`.
+
+### Déploiement Kubernetes & Helm (Exercice 3)
+Voir **[docs/DEPLOIEMENT_K8S.md](docs/DEPLOIEMENT_K8S.md)** : manifeste `k8s/`, chart
+`helm/olympic-tracker-chart/`, environnements `dev`/`staging`.
+
+### Journal de l'IA
+Voir **[docs/JOURNAL_IA.md](docs/JOURNAL_IA.md)**.
+
+---
+
 ## Context
 
 The **Olympic Participation Tracker** is an application designed to record and analyze countries' participation in the Olympic Games. It provides statistics on medals obtained by each country, helping users gain insights into historical performance. Although the application is currently in its early development stages, we aim to create a robust and user-friendly tool for Olympic enthusiasts.
