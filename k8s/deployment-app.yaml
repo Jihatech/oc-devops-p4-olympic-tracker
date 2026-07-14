@@ -14,7 +14,11 @@ spec:
     spec:
       containers:
       - name: olympic-games-app
-        # TODO: add the image of the application from the gitlab registry
+        image: ghcr.io/jihatech/oc-devops-p4-olympic-tracker:latest
         ports:
         - containerPort: 80
-      # TODO: define imagePullSecrets to use a docker-registry secret and authorize Kubenetes 
+      # L'image GHCR est PUBLIQUE : imagePullSecrets est optionnel.
+      # Conservé pour illustrer l'accès à un registre privé
+      # (secret créé via `kubectl create secret docker-registry ghcr-pull-secret ...`).
+      imagePullSecrets:
+      - name: ghcr-pull-secret
